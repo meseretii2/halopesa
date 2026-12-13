@@ -1,0 +1,11 @@
+{
+  "name": "halotel-tanzania-loan-portal-sw",
+  "version": "4.3.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
