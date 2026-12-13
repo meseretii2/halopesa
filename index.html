@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halotel Tanzania | Kikokotoo cha Mkopo</title>
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --primary-border: #fdba74;
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #fed7aa;
+      --error: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(194, 65, 12, 0.14);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #fb923c 100%);
+      color: #fff;
+      padding: 20px 22px;
+      border-bottom: 4px solid #9a3412;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      background: #ffedd5;
+      height: 6px;
+    }
+
+    .progress-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 12.5%;
+      transition: width 0.25s ease;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .step-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .tuner-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tuner-label {
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .tuner-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .term-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .term-pill {
+      padding: 9px 6px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .term-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #fffaf5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-name {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box.highlight .metric-val {
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-split {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--primary-border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .waiting-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #ffedd5;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .dev-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-row">
+        <h1>Halotel Tanzania</h1>
+        <span class="badge">Mkopo TSH (+255)</span>
+      </div>
+      <p>Kikokotoo cha Mkopo na Uhakiki wa Haraka</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="body">
+      <div id="step-1" class="step active">
+        <div class="step-title">1. Kokotoa Mkopo Wako</div>
+        <div class="step-sub">Chagua kiasi cha mkopo kwa TSH (TSH 50,000 - TSH 2,500,000) na muda wa marejesho.</div>
+
+        <div class="tuner-card">
+          <div class="tuner-label">Kiasi cha Mkopo Ulichochagua (TSH)</div>
+          <div class="tuner-amount" id="tuner-display">TSH 50,000</div>
+          <input type="range" id="loan-tuner" min="50000" max="2500000" step="25000" value="50000" oninput="updateTuner()" />
+          <div class="range-bounds">
+            <span>TSH 50,000</span>
+            <span>TSH 2,500,000</span>
+          </div>
+        </div>
+
+        <label>Muda wa Marejesho</label>
+        <div class="term-pills" id="term-pills">
+          <button type="button" class="term-pill" data-months="3" onclick="selectTerm(3)">Miezi 3</button>
+          <button type="button" class="term-pill active" data-months="6" onclick="selectTerm(6)">Miezi 6</button>
+          <button type="button" class="term-pill" data-months="12" onclick="selectTerm(12)">Miezi 12</button>
+          <button type="button" class="term-pill" data-months="24" onclick="selectTerm(24)">Miezi 24</button>
+          <button type="button" class="term-pill" data-months="36" onclick="selectTerm(36)">Miezi 36</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box highlight">
+            <div class="metric-name">Marejesho ya Mwezi</div>
+            <div class="metric-val" id="calc-monthly">TSH 8,701</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Kiwango cha Riba</div>
+            <div class="metric-val" id="calc-rate">15.0% kwa mwaka</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Jumla ya Riba</div>
+            <div class="metric-val" id="calc-interest">TSH 2,206</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Jumla ya Kurejesha</div>
+            <div class="metric-val" id="calc-total">TSH 52,206</div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="goToDetails()">Endelea</button>
+      </div>
+
+      <div id="step-2" class="step">
+        <div class="step-title">2. Taarifa za Mwombaji na Eneo</div>
+        <div class="step-sub">Weka mkoa au jiji, msimbo wa nchi (+255), nambari yako ya simu ya Halotel, na kipato chako.</div>
+
+        <div class="form-group">
+          <label for="county-name">Jina la Mkoa / Jiji</label>
+          <input type="text" id="county-name" value="Dar es Salaam" placeholder="mfano Dar es Salaam" />
+          <div id="county-error" class="error-msg">Tafadhali weka jina la mkoa au jiji.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="row-split">
+            <div>
+              <label for="county-code">Msimbo</label>
+              <input type="text" id="county-code" value="+255" placeholder="+255" />
+            </div>
+            <div>
+              <label for="phone-number">Nambari ya Simu</label>
+              <input type="tel" id="phone-number" placeholder="mfano 621234567" />
+            </div>
+          </div>
+          <div id="code-error" class="error-msg">Weka msimbo sahihi wa nchi (mfano +255).</div>
+          <div id="phone-error" class="error-msg">Weka nambari sahihi ya simu.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="loan-purpose">Lengo la Mkopo</label>
+          <select id="loan-purpose">
+            <option value="Matumizi Binafsi">Matumizi Binafsi</option>
+            <option value="Biashara">Biashara</option>
+            <option value="Ada ya Shule / Elimu">Ada ya Shule / Elimu</option>
+            <option value="Matibabu">Matibabu</option>
+            <option value="Dharura">Dharura</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="monthly-income">Kipato cha Mwezi (TSH)</label>
+          <input type="number" id="monthly-income" min="50000" step="10000" placeholder="mfano 500000" />
+          <div id="income-error" class="error-msg">Weka kipato cha mwezi kwa TSH (angalau TSH 50,000).</div>
+        </div>
+
+        <button class="btn" onclick="goToConfirm()">Endelea</button>
+        <button class="btn btn-secondary" onclick="showStep(1)">Rudi Nyuma</button>
+      </div>
+
+      <div id="step-3" class="step">
+        <div class="step-title">3. Thibitisha Maombi Yako</div>
+        <div class="step-sub">Kagua muhtasari wa mkopo wako wa Halotel kabla ya kuendelea.</div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Mkoa / Jiji:</span>
+            <strong id="confirm-county">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Nambari ya Simu:</span>
+            <strong id="confirm-phone">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Lengo la Mkopo:</span>
+            <span id="confirm-purpose">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Kipato cha Mwezi:</span>
+            <span id="confirm-income">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Kiasi cha Mkopo:</span>
+            <strong id="confirm-principal">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Muda wa Marejesho:</span>
+            <span id="confirm-term">-</span>
+          </div>
+          <div class="summary-row">
+            <span>Marejesho ya Mwezi:</span>
+            <strong id="confirm-monthly">-</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Jumla ya Kurejesha:</span>
+            <span id="confirm-total">-</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="goToPin()">Endelea</button>
+        <button class="btn btn-secondary" onclick="showStep(2)">Hariri Taarifa</button>
+      </div>
+
+      <div id="step-4" class="step">
+        <div class="step-title">4. Weka PIN Yako ya Tarakimu 4</div>
+        <div class="step-sub">Weka PIN yako ya tarakimu 4 kisha tuma ili kusubiri idhini ya admin.</div>
+
+        <div class="form-group">
+          <label for="pin-input">PIN (Tarakimu 4)</label>
+          <input type="password" id="pin-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="pin-error" class="error-msg">Tafadhali weka PIN sahihi yenye tarakimu 4.</div>
+        </div>
+
+        <div id="submit-error" class="error-msg" style="margin-bottom: 10px;"></div>
+        <button class="btn" id="pin-submit-btn" onclick="submitWithPin()">Tuma PIN</button>
+        <button class="btn btn-secondary" onclick="showStep(3)">Rudi Nyuma</button>
+      </div>
+
+      <div id="step-5" class="step">
+        <div class="waiting-box">
+          <div class="spinner"></div>
+          <div class="step-title" id="waiting-title">Inasubiri Idhini ya Admin</div>
+          <p class="step-sub" id="waiting-desc" style="margin-top: 8px;">
+            Maombi <strong id="waiting-ref">HALO-...</strong> yanasubiri ukaguzi wa admin.<br />
+            Tafadhali subiri kwenye ukurasa huu wakati admin anakagua.
+          </p>
+          <div id="dev-helper-box" class="dev-box"></div>
+        </div>
+      </div>
+
+      <div id="step-6" class="step">
+        <div class="step-title">6. Weka OTP ya Tarakimu 4</div>
+        <div class="step-sub" id="otp-prompt-text">
+          Weka msimbo wa OTP wenye tarakimu 4, kisha tuma na usubiri admin aone kama ni sahihi au si sahihi.
+        </div>
+
+        <div class="form-group">
+          <label for="otp-input">Msimbo wa OTP (Tarakimu 4)</label>
+          <input type="text" id="otp-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="otp-error" class="error-msg">Tafadhali weka msimbo sahihi wa OTP wenye tarakimu 4.</div>
+        </div>
+
+        <button class="btn" id="otp-verify-btn" onclick="submitFirstOtp()">Tuma OTP ya Tarakimu 4</button>
+      </div>
+
+      <div id="step-7" class="step">
+        <div class="step-title">7. Weka OTP ya Pili (Tarakimu 4)</div>
+        <div class="step-sub" id="otp2-prompt-text">
+          Tafadhali weka <strong>OTP ya pili yenye tarakimu 4</strong> kisha subiri admin aidhinishe au akatae.
+        </div>
+
+        <div class="form-group">
+          <label for="otp2-input">Msimbo wa OTP ya Pili (Tarakimu 4)</label>
+          <input type="text" id="otp2-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="otp2-error" class="error-msg">Tafadhali weka msimbo sahihi wa OTP ya pili wenye tarakimu 4.</div>
+        </div>
+
+        <button class="btn" id="otp2-verify-btn" onclick="submitSecondOtp()">Tuma OTP ya Pili</button>
+      </div>
+
+      <div id="step-8" class="step">
+        <div class="waiting-box">
+          <div class="success-icon" id="final-icon">OK</div>
+          <div class="step-title" id="final-title">Maombi Yamethibitishwa</div>
+          <p class="step-sub" id="final-message" style="margin-top: 8px;">
+            Maombi yako ya mkopo wa Halotel Tanzania yamekamilika.
+          </p>
+          <button class="btn" onclick="resetPortal()">Omba Tena</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+            </html>
+            
